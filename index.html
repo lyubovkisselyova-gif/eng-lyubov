@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English with Lyubov: английский онлайн</title>
+<meta name="claude:search" content="Сайт услуг преподавателя английского: индивидуальные онлайн-уроки и разговорный клуб в Zoom, подготовка к IELTS. Первый экран с макетом учебной платформы, затем цены, о преподавателе, как проходят занятия, оплата, возврат и контакты. Похоже на лендинг репетитора.">
+<meta name="description" content="Индивидуальные уроки английского и разговорный клуб онлайн. Подготовка к IELTS. Своя платформа: кабинет ученика, интерактивные уроки, словарь.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: «English with Love»: глубокий ягодный цвет, солнечно-жёлтый акцент; картинка = сама платформа ученика */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c10);--ink:light-dark(#1c1418,#f4ecef);--mute:light-dark(#6b5b62,#b9a8af);--berry:#8c1c45;--berry2:light-dark(#fbeef3,#2a1520);--sun:#ffcf3f;--line:light-dark(#eadde2,#3a2730);--card:light-dark(#ffffff,#1e1218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Unbounded,'Golos Text',sans-serif;line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:14px;font:700 17px 'Golos Text',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.sun{background:var(--sun);color:#2a0d18}.btn.line{border-color:currentColor;background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:72px 0}
+.lead{color:var(--mute);max-width:640px;margin:0 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--berry);color:#fff}
+.top .w{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:700 17px Unbounded,sans-serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--sun)}
+.top nav{display:flex;gap:18px;font-size:15px}.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
+.top .btn{min-height:40px;padding:8px 16px;font-size:15px}
+@media(max-width:860px){.top nav{display:none}}
+</style>
+<header class="top"><div class="w">
+  <a class="logo" href="#">English with <span>Lyubov</span></a>
+  <nav><a href="#platform">Платформа</a><a href="#prices">Цены</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#pay">Оплата</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn sun" href="#signup">Записаться</a>
+</div></header>
+
+<style>
+.hero{background:var(--berry);color:#fff;padding:48px 0 0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(34px,5.2vw,54px);margin:6px 0 18px}
+.hero p{font-size:19px;opacity:.92;max-width:560px;margin:0 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;padding:18px 0 48px;font-size:15px}
+.facts b{display:block;font:700 26px Unbounded,sans-serif;color:var(--sun)}
+.hero .pic{position:relative;min-height:470px}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero .pic{min-height:420px}}
+/* макет платформы */
+.ph{position:absolute;width:250px;border-radius:30px;background:#fff;color:#1c1418;border:7px solid #2a0d18;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;font-size:13px;line-height:1.35}
+.ph.a{left:4%;bottom:-40px;transform:rotate(-4deg)}.ph.b{right:4%;bottom:-10px;transform:rotate(5deg);width:236px}
+.ph .bar{background:#2f7d55;color:#fff;padding:16px 14px 14px}
+.ph .bar small{opacity:.8;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.ph .bar b{display:block;font-size:17px;margin:4px 0 8px}
+.ph .zoom{display:inline-block;background:#fff;color:#2f7d55;border-radius:9px;padding:5px 10px;font-weight:700;font-size:12px}
+.ph .dots{display:flex;gap:3px;margin:12px 0 4px}.ph .dots i{flex:1;height:6px;border-radius:3px;background:#fff}.ph .dots i.u{background:rgba(255,255,255,.35)}
+.ph .row{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #eee}
+.ph .row .d{background:#e8f3ec;color:#2f7d55;border-radius:9px;padding:4px 7px;text-align:center;font-weight:700;font-size:15px;line-height:1}
+.ph .row .d small{display:block;font-size:9px;font-weight:500}
+.ph .row em{display:block;font-style:normal;color:#2f7d55;font-size:11px}
+.ph .card{margin:16px;border-radius:18px;background:#f6f1ff;padding:22px 16px;text-align:center}
+.ph .card .e{font-size:34px}.ph .card b{display:block;font-size:20px;margin:6px 0 2px}.ph .card i{color:#6b5b62;font-style:normal}
+.ph .card .say{display:inline-block;margin-top:10px;background:#463b97;color:#fff;border-radius:20px;padding:5px 12px;font-size:12px}
+.ph .two{display:flex;gap:8px;margin:0 16px 18px}.ph .two span{flex:1;border-radius:12px;padding:9px;text-align:center;font-weight:700;font-size:12px}
+</style>
+<div class="hero"><div class="w">
+  <div>
+    <p style="font-size:15px;opacity:.8;margin:0">Онлайн в Zoom · B1–C1 · IELTS</p>
+    <h1>Английский, на котором вы начнёте говорить</h1>
+    <p>Индивидуальные уроки и разговорный клуб с преподавателем с 13-летним опытом и действующим устным переводчиком. Свои интерактивные уроки, личный кабинет и словарь между занятиями.</p>
+    <div class="cta"><a class="btn sun" href="#signup">Записаться на пробный урок</a><a class="btn line" href="#prices">Цены</a></div>
+    <div class="facts">
+      <div><b>8.0 · C1</b>мой IELTS Academic</div>
+      <div><b>с 2013</b>преподаю английский</div>
+      <div><b>с 2009</b>устный переводчик</div>
+    </div>
+  </div>
+  <div class="pic" aria-label="Так выглядит личный кабинет и словарь ученика">
+    <div class="ph a">
+      <div class="bar"><small>Следующее занятие</small><b>вторник, 19:00</b><span class="zoom">🎥 Войти в Zoom</span>
+        <div class="dots"><i class="u"></i><i class="u"></i><i class="u"></i><i></i><i></i><i></i><i></i><i></i></div><small>Осталось 5 из 8</small></div>
+      <div class="row"><span class="d">12<small>дек</small></span><span><b>Making Do</b><em>✓ Выполнено</em></span></div>
+      <div class="row"><span class="d">9<small>дек</small></span><span><b>Twice as Big</b><em style="color:#a35a0a">Ещё не выполнено</em></span></div>
+      <div class="row"><span class="d">5<small>дек</small></span><span><b>Give It a Go</b><em>✓ Выполнено</em></span></div>
+    </div>
+    <div class="ph b">
+      <div class="card"><div class="e">🌱</div><b>it's growing on me</b><i>мне начинает нравиться</i><br><span class="say">🔊 послушать</span></div>
+      <div class="two"><span style="background:#fde8e6;color:#b3261e">Ещё не знаю</span><span style="background:#e3f4ea;color:#1f7a4a">Знаю</span></div>
+    </div>
+  </div>
+</div></div>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.feat div{background:var(--berry2);border-radius:20px;padding:24px}
+.feat h3{font-size:19px;margin-bottom:8px}
+.feat p{margin:0;color:var(--mute);font-size:16px}
+.feat .ic{font:700 15px Unbounded,sans-serif;color:var(--berry);display:block;margin-bottom:12px}
+:root[data-theme=dark] .feat .ic{color:var(--sun)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .feat .ic{color:var(--sun)}}
+</style>
+<section id="platform"><div class="w">
+  <h2>Своя платформа: учёба не заканчивается на уроке</h2>
+  <p class="lead">Каждый ученик получает доступ к личному кабинету и словарю. Всё работает в браузере на телефоне и компьютере, ничего не нужно устанавливать.</p>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<style>
+.prices{background:var(--berry2)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.plan{background:var(--card);border-radius:24px;padding:30px;border:2px solid var(--line);display:flex;flex-direction:column}
+.plan.hl{border-color:var(--berry)}
+.plan h3{font-size:22px}
+.plan .sum{font:700 clamp(34px,4.6vw,46px) Unbounded,sans-serif;color:var(--berry);margin:16px 0 0}
+:root[data-theme=dark] .plan .sum{color:var(--sun)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .plan .sum{color:var(--sun)}}
+.plan .per{color:var(--mute);margin-bottom:16px}
+.plan ul{padding-left:20px;margin:0 0 22px;flex:1}.plan li{margin:6px 0}
+.plan .btn{align-self:flex-start;background:var(--berry);color:#fff}
+.note{color:var(--mute);font-size:15px;margin-top:18px}
+</style>
+<section class="prices" id="prices"><div class="w">
+  <h2>Форматы и цены</h2>
+  <p class="lead">Цены в тенге. Оплата Kaspi или картой, подробнее в разделе «Оплата».</p>
+  <div class="plans">
+    <div class="plan hl">
+      <h3>Индивидуальные уроки</h3>
+      <div class="sum">12 000 ₸</div><div class="per">за урок 60 минут, Zoom</div>
+      <ul><li>Программа под вашу цель: работа, переезд, экзамен, свобода в разговоре</li><li>Подготовка к IELTS (Academic и General)</li><li>Разговорная практика и грамматика, объяснённая по-человечески</li><li>Домашние задания с проверкой и словарь в кабинете</li></ul>
+      <a class="btn" href="#signup">Записаться на пробный урок</a>
+    </div>
+    <div class="plan">
+      <h3>Разговорный клуб в группе</h3>
+      <div class="sum">30 000 ₸</div><div class="per">в месяц · 1 раз в неделю по 90 минут, Zoom</div>
+      <ul><li>Живое обсуждение тем, которые интересны взрослым</li><li>Акцент на новой лексике: каждую встречу новые слова и выражения</li><li>Слова встречи сразу попадают в ваш личный словарь</li><li>Небольшая группа, у каждого есть время говорить</li></ul>
+      <a class="btn" href="#signup">Хочу в клуб</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;counter-reset:s}
+.who div{border-top:3px solid var(--berry);padding-top:14px}
+.who b{display:block;font-size:18px;margin-bottom:4px}
+.who p{margin:0;color:var(--mute);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:44px}
+.steps div{background:var(--berry2);border-radius:18px;padding:20px}
+.steps span{font:700 28px Unbounded,sans-serif;color:var(--berry)}
+:root[data-theme=dark] .steps span{color:var(--sun)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps span{color:var(--sun)}}
+.steps p{margin:6px 0 0;font-size:16px}
+</style>
+<section><div class="w">
+  <h2>Кому подойдут занятия</h2>
+  <div class="who" id="who"></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.about{background:var(--berry);color:#fff}
+.about .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px}
+@media(max-width:900px){.about .w{grid-template-columns:minmax(0,1fr)}}
+.about p{opacity:.92}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0}
+.score div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 8px;text-align:center;font-size:13px}
+.score b{display:block;font:700 26px Unbounded,sans-serif;color:var(--sun)}
+.docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-content:start}
+.certs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.certs a{display:block;background:#fff;border-radius:12px;padding:6px;text-decoration:none;color:#1c1418;font-size:13px;line-height:1.3}
+.certs img{display:block;width:100%;height:150px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:6px}
+.certs span{display:block;padding:0 4px 4px}
+.me{grid-column:1/-1;width:100%;height:auto;max-height:560px;object-fit:cover;object-position:50% 20%;border-radius:20px}
+</style>
+<section class="about" id="about"><div class="w">
+  <div>
+    <h2>Любовь Хиллман</h2>
+    <p>Бакалавр лингвистики: Современная гуманитарная академия, Москва, 2009. Прошла курс Teaching IELTS в InterPress International House Almaty и курс IELTSx Университета Квинсленда (edX).</p>
+    <p>С 2009 года работаю переводчиком и сейчас остаюсь действующим устным переводчиком: перевожу на международных выставках, деловых встречах и официальных мероприятиях в Алматы. Поэтому на уроках у нас живой английский, на котором действительно говорят. Преподаю с 2013 года: сейчас в основном взрослые B1–C1, индивидуально, и подготовка к IELTS.</p>
+    <p>Я не обещаю «английский за месяц» и не продаю секретную методику. Мы работаем регулярно, на живом материале, а между уроками вы закрепляете слова в своём словаре.</p>
+    <div class="score"><div><b>8.5</b>Listening</div><div><b>8.0</b>Reading</div><div><b>8.0</b>Writing</div><div><b>8.0</b>Speaking</div></div>
+    <p style="font-size:15px;opacity:.75">IELTS Academic: общий балл 8.0, уровень C1 (British Council, ноябрь 2023)</p>
+  </div>
+  <div class="docs">
+    <img class="me" src="img/lyubov-portrait.jpg" alt="Любовь Хиллман" width="663" height="1100">
+    <div class="certs" id="certs"></div>
+  </div>
+</div></section>
+
+<style>
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-bottom:26px}
+.win{background:var(--berry);color:#fff;border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.win img{display:block;width:100%;height:230px;object-fit:cover;object-position:top;background:#fff}
+.win div{padding:18px 20px}.win b{display:block;font:700 22px Unbounded,sans-serif;color:var(--sun);margin-bottom:4px}
+.revs{columns:3 300px;column-gap:18px}
+.rev{break-inside:avoid;margin:0 0 18px;background:var(--berry2);border-radius:20px;padding:22px}
+.rev p{margin:0 0 10px;font-size:16px}.rev cite{font-style:normal;font-weight:700;font-size:15px}.rev cite span{font-weight:400;color:var(--mute)}
+.rev details summary{cursor:pointer;color:var(--berry);font-weight:700;font-size:15px;margin-bottom:8px}
+</style>
+<section id="reviews"><div class="w">
+  <h2>Отзывы учеников</h2>
+  <p class="lead">Сообщения учеников из WhatsApp, Telegram и комментариев.</p>
+  <div class="wins">
+    <div class="win"><img src="img/review-ielts.jpg" alt="Результат IELTS ученицы: общий балл 8.5" loading="lazy"><div><b>IELTS 8.5</b>Екатерина подняла общий балл на 0.5, а Speaking на 1.5 балла.</div></div>
+    <div class="win"><img src="img/review-oxford.jpg" alt="Сообщение ученицы о поступлении в Оксфорд" loading="lazy"><div><b>Oxford</b>Ученица поступила в Оксфордский университет и поблагодарила за подготовку.</div></div>
+  </div>
+  <div class="revs" id="revs"></div>
+</div></section>
+
+<style>
+.signup{background:var(--berry2)}
+.signup .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:900px){.signup .w{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:12px}
+label.f{display:grid;gap:4px;font-weight:500;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}.agree input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--berry)}
+form .btn{background:var(--berry);color:#fff;justify-self:start}
+#fmsg{font-weight:500}
+.me2{width:100%;max-width:520px;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:22px;margin-bottom:24px;display:block}
+.ways{display:grid;gap:10px;margin-top:20px}
+.ways a{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:14px 18px;text-decoration:none;border:1.5px solid var(--line)}
+.ways a span{color:var(--mute)}
+</style>
+<section class="signup" id="signup"><div class="w">
+  <div>
+    <img class="me2" src="img/lyubov-online.jpg" alt="Любовь Хиллман на онлайн-уроке" width="900" height="919">
+    <h2>Записаться на пробный урок</h2>
+    <p class="lead">На пробном уроке определим ваш уровень и цель и составим план. Оставьте заявку или напишите мне напрямую, отвечу в течение дня.</p>
+    <div class="ways" id="contacts">
+      <a href="https://t.me/eng_withlove">Telegram <span>@eng_withlove</span></a>
+      <a href="https://wa.me/77051845094">WhatsApp <span>+7 705 184 50 94</span></a>
+      <a href="mailto:lyubov.kisselyova@gmail.com">Email <span>lyubov.kisselyova@gmail.com</span></a>
+      <a href="https://www.instagram.com/lyubov.hillman/">Instagram <span>@lyubov.hillman</span></a>
+    </div>
+  </div>
+  <form name="signup" method="POST" data-netlify="true" netlify-honeypot="bot" id="form">
+    <input type="hidden" name="form-name" value="signup"><p hidden><input name="bot"></p>
+    <label class="f">Имя<input name="name" required autocomplete="name"></label>
+    <label class="f">Telegram, WhatsApp или телефон<input name="contact" required></label>
+    <label class="f">Что интересует<select name="format"><option>Индивидуальные уроки</option><option>Подготовка к IELTS</option><option>Разговорный клуб</option><option>Пока не знаю, нужна консультация</option></select></label>
+    <label class="f">Ваша цель или вопрос (необязательно)<textarea name="goal" rows="3"></textarea></label>
+    <label class="agree"><input type="checkbox" name="agree" required> <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="privacy.html">Политикой конфиденциальности</a></span></label>
+    <button class="btn">Отправить заявку</button>
+    <p id="fmsg" role="status"></p>
+  </form>
+</div></section>
+
+<style>
+.pay .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.box{border:2px solid var(--line);border-radius:20px;padding:24px}
+.box h3{font-size:19px;margin-bottom:10px}
+.kaspi{background:#f14635;color:#fff}
+.req{font-size:15px;line-height:1.7}.req span{color:var(--mute)}
+.blank{background:light-dark(#fff3c4,#4a3a00);border-radius:4px;padding:0 4px}
+</style>
+<section class="pay" id="pay"><div class="w">
+  <h2>Оплата и возврат</h2>
+  <p class="lead">Оплачивая занятия, вы принимаете условия <a href="oferta.html">Публичной оферты</a>.</p>
+  <div class="grid">
+    <div class="box"><h3>Kaspi (Казахстан)</h3><p>Оплата по ссылке в приложении Kaspi.kz.</p><a class="btn kaspi" href="https://pay.kaspi.kz/pay/3wovpuhg">Оплатить через Kaspi</a></div>
+    <div class="box"><h3>Банковская карта</h3><p>Visa, Mastercard и карты других стран через Robokassa. Подключаем, скоро появится кнопка.</p><span class="btn line" style="opacity:.5;cursor:default">Скоро</span></div>
+    <div class="box"><h3>Возврат</h3><p style="margin:0">Пробный урок не возвращается. За пакет от 8 занятий возврат возможен, если пройдено не больше 3 оплаченных занятий, с удержанием 30% от суммы оплаты. Подробно в <a href="oferta.html#refund">оферте</a>.</p></div>
+  </div>
+  <div class="box req" style="margin-top:20px">
+    <b>Реквизиты</b><br>
+    <span>Исполнитель:</span> ИП Alpha Translations<br>
+    <span>ИИН:</span> <span class="blank">укажите ИИН</span><br>
+    <span>Адрес:</span> <span class="blank">укажите юридический адрес ИП</span><br>
+    <span>Счёт:</span> KZ38722S000017484766, АО Kaspi Bank, БИК CASPKZKA<br>
+    <span>Телефон:</span> +7 705 184 50 94 · <span>Email:</span> lyubov.kisselyova@gmail.com
+  </div>
+</div></section>
+
+<style>
+footer{background:#2a0d18;color:#f4e4ea;padding:36px 0;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<footer><div class="w">
+  <span>© 2026 English with Lyubov · ИП Alpha Translations</span>
+  <span><a href="oferta.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></span>
+</div></footer>
+
+<script>
+{
+const feat=[
+ ['Кабинет','Личный кабинет','Ближайшее занятие и кнопка Zoom, расписание в вашем часовом поясе, сколько оплаченных занятий осталось.'],
+ ['Уроки','Интерактивные уроки','Материалы каждого урока открываются в кабинете: упражнения с проверкой, ответы сохраняются автоматически.'],
+ ['Словарь','Личный словарь','Все слова с уроков: перевод, примеры, озвучка, карточки и тренировки по словам недели и месяца.'],
+ ['Домашка','Домашние задания','Короткие задания на закрепление, я вижу ваши ответы и разбираю ошибки на следующем уроке.']
+];
+const certs=[['ielts-trf.jpg','IELTS Academic 8.0 (C1), British Council, 2023'],['diploma.jpg','Диплом бакалавра лингвистики, 2009'],['teaching-ielts.jpg','Teaching IELTS Certificate, InterPress IH Almaty, 2023'],['uqx-ieltsx.jpg','IELTSx, The University of Queensland (edX), 2023']];
+document.getElementById('certs').innerHTML=certs.map(c=>`<a href="img/${c[0]}" target="_blank" rel="noopener"><img src="img/${c[0]}" alt="${c[1]}" loading="lazy"><span>${c[1]}</span></a>`).join('');
+const revs=[
+ ['Nelly','занимается 5 лет',['Я занимаюсь с Любовью уже 5 лет) За это время я прошла путь от «не могу ответить на элементарные вопросы о себе» до «недавно смотрела политические дебаты между консерваторами и лейбористами, они как раз использовали те слова, что мы вчера учили».'],['Если по существу, то с этим преподавателем я: 1. Поняла грамматику английского языка и внедрила ее в свою жизнь. Скажу больше, на данный момент грамматика это то, что больше всего нравится в языке. 2. Расширила словарный запас и перманентно продолжаю это делать. Плюс в том, что это происходит не насильственно, а через интересные статьи, видео, сериалы, топики, книги. Я изучаю что-то новое, только делаю это на английском, два зайца одним выстрелом, Любовь всегда подбирает интересные темы и старается найти подход) 3. Полюбила язык. Когда преподаватель горит тем, что делает, то это заражает и тебя, и со временем ты тоже начинает замечать в нем нечто прекрасное)','Отдельно хочется отметить, что с Любовью легко, с одной стороны ты видишь профессионала, а с другой друга, который хочет помочь, этот симбиоз позволяет расслабиться и начать получать удовольствие и достигать результатов)']],
+ ['Светлана','индивидуально, 2 раза в неделю',['Занимаюсь с преподавателем онлайн год, 2 раза в неделю. Цель занятий улучшить разговорный английский и подтянуть грамматику.... Уроки проходят познавательно и интересно, очень подробные объяснения грамматики. За год видны явные улучшения в моих знаниях. Нравится гибкость подхода к урокам: если что-то недопоняла или выявляются какие-то пробелы, то мы повторяем тему, расширяем и дополняем. Большое разнообразие дидактического материала и учебных пособий. Смело могу рекомендовать преподавателя!']],
+ ['Ainura','разговорный клуб',['Speaking club с Любовь, это must для тех кто хочет развить разговорный английский. Каждый урок на разную тематику, удобная платформа для изучения тем и пополнения вокабуляра. Даже будучи в Англии сейчас, я состою в Speaking club, так как это всегда интересно, весело, полезно.']],
+ ['Ольга','индивидуальные уроки',['Любовь, высококвалифицированный специалист и знает свое дело. Занимаюсь с огромным желанием и удовольствием, каждый урок проходит очень интересно, материал излагается доступно и доходчиво, благодаря собственным методикам весь изученный материал остается в памяти, а не забывается как это часто бывает. Построение урока просто замечательное, невозможно заскучать, а самое главное с каждым занятием становится все интереснее и интереснее.'],['Хочется отдельно отметить современный и эффективный подход к подаче материала, всевозможные комбинации, что только можно придумать. Также хочется выделить, что нет привязки к одному учебнику, всегда есть дополнительный материал по темам, очень много практики, что позволяет использовать полученные знания и закрепить их. Спасибо огромное за Ваш труд!']],
+ ['Saule','разговорный клуб',['Занятия в speaking club реально помогают мне расширить свой словарный запас, Любовь отлично подбирает материал, чтобы использовать в реальной жизни, а также объясняет разницу в правильности, уместности употреблении слов в контексте. Также проходим грамматику на уроках. Учимся активно употреблять в речи новые выражения в своих рассказах. Хочу отметить, что участники подобраны по уровню, что мотивирует поддерживать уровень и улучшать знания. Единомышленники = прогресс!']],
+ ['D.','разговорный клуб',['Я в восторге от нашего еженедельного Speaking club с Любовью. Встречи проходят онлайн, каждую неделю обсуждаем новую тему. Хочу отметить тщательно подобранный материал для занятий, интересный, живой английский. Словарный запас пополняется современными и широко используемыми фразами и выражениями. Любовь, спасибо вам за ваш труд и любовь к своему делу!']],
+ ['P.','комментарий',['Никогда раньше не встречал педагога, который сам понимает и может так доходчиво объяснить логику языка. Ведь мы, не будучи носителями, этой логики не видим. А она, оказывается, есть. Какое же это приятное чувство: понимать, а не зубрить. Frankly speaking you set my mind on fire. Thank you so much.']],
+ ['J.','бывшая ученица',['Когда-то обучалась у вас, замечательный репетитор, знающий свое дело, произношение на чудесном уровне, подача шикарная, человек сам постоянно совершенствуется, а самое главное любит свое дело, благодарю вас за те самые чудесные курсы урока, они очень мне пригодились 🙏🌸 с удовольствием слежу за блогом и получаю большую порцию полезности 😍']],
+ ['Ученица','индивидуальные уроки',['Знаете, мне очень комфортно и заниматься и общаться с вами. Вот иной подход, не стандартный учительский. Ещё и пообщаться о жизни, это классно.']]
+];
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('revs').innerHTML=revs.map(r=>`<figure class="rev">${r[2].map(p=>`<p>${esc(p)}</p>`).join('')}${r[3]?`<details><summary>Читать полностью</summary>${r[3].map(p=>`<p>${esc(p)}</p>`).join('')}</details>`:''}<cite>${esc(r[0])} <span>· ${esc(r[1])}</span></cite></figure>`).join('');
+document.getElementById('feat').innerHTML=feat.map(f=>`<div><span class="ic">${f[0]}</span><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const who=[['Готовитесь к IELTS','Стратегии по всем четырём частям, разбор письменных работ и пробные Speaking.'],['Понимаете, но молчите','Разговорная практика, чтобы слова приходили в нужный момент.'],['Хотите разобраться в грамматике','Объясняю правила на примерах из жизни, без зубрёжки таблиц.'],['Нужен английский для работы','Переписка, встречи, презентации и лексика вашей сферы.']];
+document.getElementById('who').innerHTML=who.map(w=>`<div><b>${w[0]}</b><p>${w[1]}</p></div>`).join('');
+const steps=['Оставляете заявку или пишете мне в Telegram или WhatsApp','Пробный урок: уровень, цель и план занятий','Оплачиваете занятия и получаете доступ в кабинет и словарь','Занимаемся в Zoom, а между уроками вы повторяете слова'];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div><span>${i+1}</span><p>${s}</p></div>`).join('');
+const form=document.getElementById('form'),msg=document.getElementById('fmsg');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!/netlify\.app$|^(www\.)?[a-z0-9-]+\.[a-z]+$/i.test(location.hostname)||location.hostname.includes('claude')){msg.textContent='Это предпросмотр: заявки начнут приходить, когда сайт будет на Netlify.';return}
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!r.ok)throw 0;form.reset();msg.textContent='Спасибо! Заявка отправлена, я скоро напишу вам.'}
+  catch(err){msg.textContent='Не получилось отправить. Напишите мне в Telegram или WhatsApp.'}
+});
+}
+</script>
+</body>
+</html>
