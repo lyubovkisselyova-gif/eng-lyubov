@@ -32,9 +32,9 @@ export default async req => {
 
   const name = String(b.name || '').replace(/[^\p{L}\p{N} -]/gu, '').trim().slice(0, 40);
   // Только латиница и цифры: значение входит в подпись
-  const contact = String(b.contact || '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 40);
+  const contact = String(b.contact || '').trim().replace(/^@/, '').replace(/@/g, '_at_').replace(/\./g, '_').replace(/[^A-Za-z0-9_]/g, '').slice(0, 60);
   if (!name) return json({ error: 'Укажите имя' }, 400);
-  if (contact.length < 4) return json({ error: 'Укажите ник в Telegram латиницей или номер телефона' }, 400);
+  if (contact.length < 4) return json({ error: 'Укажите ник в Telegram, номер телефона или email' }, 400);
 
   let sum, item, title;
   if (b.item === 'club') { sum = CLUB; item = 'club'; title = 'Разговорный клуб, 1 месяц'; }

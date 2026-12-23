@@ -286,7 +286,7 @@ form .btn{background:var(--berry);color:#fff;justify-self:start}
         <label class="f">Что оплачиваете<select name="product"><option value="lessons">Индивидуальные уроки</option><option value="club">Разговорный клуб, 1 месяц</option></select></label>
         <div class="qty" id="qty"><span id="qtyL">Количество уроков</span><div role="group" aria-labelledby="qtyL"><button type="button" id="minus" aria-label="Меньше уроков">−</button><output id="num" aria-live="polite">1</output><button type="button" id="plus" aria-label="Больше уроков">+</button></div></div>
         <label class="f">Имя<input name="name" required maxlength="40" autocomplete="name"></label>
-        <label class="f">Ник в Telegram или телефон<input name="contact" required maxlength="40" placeholder="@nickname или +7…"></label>
+        <label class="f">Telegram, телефон или email<input name="contact" required maxlength="80" placeholder="@nickname или +7…"></label>
         <label class="agree"><input type="checkbox" name="agree" required> <span>Принимаю <a href="oferta.html" target="_blank" rel="noopener">оферту</a>, <a href="oferta.html#refund" target="_blank" rel="noopener">условия возврата</a> и <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
         <button class="btn" id="cardBtn">Оплатить 12 000 ₸</button>
         <p id="cardMsg" role="status"></p>
@@ -363,8 +363,14 @@ let n=1;
 const draw=()=>{const club=f.elements.product.value==='club';$('qty').hidden=club;$('num').textContent=n;$('minus').disabled=n<=1;$('plus').disabled=n>=12;
   $('cardBtn').textContent='Оплатить '+(club?30000:12000*n).toLocaleString('ru-RU')+' ₸'};
 $('minus').onclick=()=>{n=Math.max(1,n-1);draw()};$('plus').onclick=()=>{n=Math.min(12,n+1);draw()};
-f.elements.product.onchange=draw;draw();
-fetch(API).then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.ready||(c.test&&!testLink))return;$('cardSoon').hidden=true;f.hidden=false;$('cardTest').hidden=!c.test}).catch(()=>{});
+f.elements.product.onchange=draw;
+// Ссылка из кабинета ученика: #pay&n=имя&c=контакт&p=club. Данные после # не уходят на сервер, из адреса сразу убираем
+const fromCab=location.hash.startsWith('#pay&');
+if(fromCab){const q=new URLSearchParams(location.hash.slice(5));f.elements.name.value=(q.get('n')||'').slice(0,40);f.elements.contact.value=(q.get('c')||'').slice(0,80);
+  if(q.get('p')==='club')f.elements.product.value='club';history.replaceState(null,'',location.pathname+location.search+'#pay')}
+const toPay=()=>{if(fromCab)f.closest('.box').scrollIntoView({block:'start',behavior:'instant'})};
+draw();toPay();addEventListener('load',toPay,{once:true});
+fetch(API).then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.ready||(c.test&&!testLink))return;$('cardSoon').hidden=true;f.hidden=false;$('cardTest').hidden=!c.test;toPay()}).catch(()=>{});
 addEventListener('pageshow',()=>{$('cardBtn').disabled=false});
 f.addEventListener('submit',async e=>{
   e.preventDefault();$('cardBtn').disabled=true;$('cardMsg').textContent='';
