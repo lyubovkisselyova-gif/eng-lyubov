@@ -1,5 +1,5 @@
 // Создаёт подписанный платёж Robokassa. Цены считаются здесь, пароли берутся из переменных Netlify.
-import { createHash } from 'node:crypto';
+import { isLive, login, pass, passName, sha, isEmail, toHex } from '../lib/robokassa.mjs';
 
 const LESSON = 12000, CLUB = 30000, MAX_LESSONS = 12;
 const GERUND_MIN = 2000, GERUND_MAX = 500000; // курс «Герундий»: сумму выбирает покупатель
@@ -9,13 +9,9 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 const word = n => n === 1 ? 'урок' : n < 5 ? 'урока' : 'уроков';
 
 function settings() {
-  const env = process.env;
-  const live = env.ROBOKASSA_TEST === '0'; // боевой режим только при явном 0
-  const login = (env.ROBOKASSA_LOGIN || '').trim();
-  const pass = ((live ? env.ROBOKASSA_PASS1 : env.ROBOKASSA_TEST_PASS1) || '').trim();
-  // Только названия незаполненных переменных, без значений
-  const missing = [!login && 'ROBOKASSA_LOGIN', !pass && (live ? 'ROBOKASSA_PASS1' : 'ROBOKASSA_TEST_PASS1')].filter(Boolean);
-  return { live, login, pass, missing, ready: !missing.length };
+  // missing: только названия незаполненных переменных, без значений
+  const missing = [!login() && 'ROBOKASSA_LOGIN', !pass(1) && passName(1)].filter(Boolean);
+  return { live: isLive(), missing, ready: !missing.length };
 }
 
 export default async req => {
@@ -46,13 +42,18 @@ export default async req => {
     sum = b.amount; item = 'gerund'; title = 'Онлайн-курс Герундий';
   } else return json({ error: 'Выберите от 1 до 12 уроков' }, 400);
 
+  // Для курса нужен email: на него уходит ссылка. В подписи он в hex, чтобы не зависеть от кодирования @ и точек
+  const email = String(b.contact || '').trim();
+  if (item === 'gerund' && !isEmail(email)) return json({ error: 'Укажите email: на него придёт доступ к курсу' }, 400);
+  const shp = { Shp_contact: contact, ...(item === 'gerund' && { Shp_email: toHex(email) }), Shp_item: item };
+
   const outSum = sum.toFixed(2);
   // InvId не передаём (пустое место в подписи): номер присваивает Robokassa
-  const base = [s.login, outSum, '', s.pass, 'Shp_contact=' + contact, 'Shp_item=' + item].join(':');
+  const base = [login(), outSum, '', pass(1), ...Object.entries(shp).map(([k, v]) => `${k}=${v}`)].join(':');
   const fields = {
-    MerchantLogin: s.login, OutSum: outSum, Description: `${title}, ${name}`.slice(0, 100),
-    SignatureValue: createHash('sha256').update(base, 'utf8').digest('hex'),
-    Culture: 'ru', Encoding: 'utf-8', Shp_contact: contact, Shp_item: item,
+    MerchantLogin: login(), OutSum: outSum, Description: `${title}, ${name}`.slice(0, 100),
+    SignatureValue: sha(base),
+    Culture: 'ru', Encoding: 'utf-8', ...(isEmail(email) && { Email: email }), ...shp,
   };
   if (!s.live) fields.IsTest = '1';
   return json({ url: 'https://auth.robokassa.kz/Merchant/Index.aspx', fields });

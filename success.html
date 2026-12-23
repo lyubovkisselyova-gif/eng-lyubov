@@ -29,6 +29,17 @@ p,li{margin:6px 0}
 <p id="t">Если оплата прошла, я увижу её и напишу вам, чтобы согласовать время занятий. Если не напишу в течение дня, дайте мне знать.</p>
 <a class="b" href="https://t.me/eng_withlove">Написать в Telegram</a><a class="b" href="https://wa.me/77051845094">Написать в WhatsApp</a>
 </main>
-<script>if(new URLSearchParams(location.search).get("Shp_item")==="gerund")document.getElementById("t").textContent="Если оплата прошла, я увижу её и пришлю вам доступ к курсу «Герундий» по контакту, который вы указали. Если не напишу в течение дня, дайте мне знать.";history.replaceState(null,"",location.pathname)</script>
+<script>
+const q=location.search.slice(1),t=document.getElementById('t');history.replaceState(null,'',location.pathname);
+if(new URLSearchParams(q).get('Shp_item')==='gerund'){
+  t.textContent='Если оплата прошла, доступ к курсу «Герундий» придёт на email, который вы указали. Проверьте и папку «Спам». Если письма нет, напишите мне.';
+  fetch('/.netlify/functions/access',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:q}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!d.url)return;
+    t.textContent='Оплата прошла, курс уже открыт. Сохраните ссылку: она также придёт вам на email. При входе вводите одно и то же имя, по нему сохраняется прогресс.';
+    const add=(h,x)=>{const a=document.createElement('a');a.className='b';a.href=h;a.textContent=x;a.target='_blank';a.rel='noopener noreferrer';t.after(a)};
+    if(d.chat)add(d.chat,'Чат курса в Telegram');add(d.url,'Открыть курс');
+  }).catch(()=>{});
+}
+</script>
 </body>
 </html>
