@@ -216,7 +216,8 @@ section{padding:72px 0}
 .signup .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 @media(max-width:900px){.signup .w{grid-template-columns:minmax(0,1fr)}}
 form{display:grid;gap:12px}
-label.f{display:grid;gap:4px;font-weight:500;font-size:15px}
+label.f,div.f{display:grid;gap:4px;font-weight:500;font-size:15px}
+.hint{font-weight:400;font-size:14px;line-height:1.5;color:var(--mute);margin-bottom:4px}.hint ul{margin:2px 0 0;padding-left:18px}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}.agree input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--berry)}
 form .btn{background:var(--berry);color:#fff;justify-self:start}
@@ -243,7 +244,9 @@ form .btn{background:var(--berry);color:#fff;justify-self:start}
     <label class="f">Имя<input name="name" required autocomplete="name"></label>
     <label class="f">Telegram, WhatsApp или телефон<input name="contact" required></label>
     <label class="f">Что интересует<select name="format"><option>Индивидуальные уроки</option><option>Подготовка к IELTS</option><option>Разговорный клуб</option><option>Пока не знаю, нужна консультация</option></select></label>
-    <label class="f">Ваша цель или вопрос (необязательно)<textarea name="goal" rows="3"></textarea></label>
+    <div class="f"><label for="goal">Расскажите о себе и удобном графике</label>
+      <div class="hint" id="goalHint">Напишите, пожалуйста:<ul><li>цель: общий английский, IELTS, для работы или другое;</li><li>ваш текущий уровень английского (если не знаете, так и напишите);</li><li>сколько раз в неделю хотите заниматься;</li><li>удобные дни и время;</li><li>ваш часовой пояс или город.</li></ul></div>
+      <textarea id="goal" name="goal" rows="6" aria-describedby="goalHint" placeholder="Например: английский для работы, уровень примерно B1, 2 раза в неделю, вторник и четверг после 19:00, Алматы"></textarea></div>
     <label class="agree"><input type="checkbox" name="agree" required> <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="privacy.html">Политикой конфиденциальности</a></span></label>
     <button class="btn">Отправить заявку</button>
     <p id="fmsg" role="status"></p>
