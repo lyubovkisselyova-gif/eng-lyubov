@@ -255,17 +255,39 @@ form .btn{background:var(--berry);color:#fff;justify-self:start}
 .box{border:2px solid var(--line);border-radius:20px;padding:24px}
 .box h3{font-size:19px;margin-bottom:10px}
 .kaspi{background:#f14635;color:#fff}
+.pay .grid{align-items:start}
+.pay [hidden]{display:none!important}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;font-size:15px}
+.qty div{display:flex;align-items:center;gap:6px}
+.qty button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--berry2);color:var(--ink);font:700 22px/1 'Golos Text',sans-serif;cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}.qty button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.qty output{min-width:44px;text-align:center;font:700 22px Unbounded,sans-serif}
+#cardMsg{margin:0;font-weight:500}#cardMsg:empty{display:none}
+.testnote{margin:0;background:light-dark(#fff3c4,#4a3a00);border-radius:10px;padding:8px 12px;font-size:14px}
+.terms{margin-top:14px;font-size:14px;color:var(--mute)}.terms summary{cursor:pointer;width:fit-content}.terms p{margin:8px 0 0;max-width:760px}
 .req{font-size:15px;line-height:1.7}.req span{color:var(--mute)}
 .blank{background:light-dark(#fff3c4,#4a3a00);border-radius:4px;padding:0 4px}
 </style>
 <section class="pay" id="pay"><div class="w">
-  <h2>Оплата и возврат</h2>
+  <h2>Оплата</h2>
   <p class="lead">Оплачивая занятия, вы принимаете условия <a href="oferta.html">Публичной оферты</a>.</p>
   <div class="grid">
     <div class="box"><h3>Kaspi (Казахстан)</h3><p>Оплата по ссылке в приложении Kaspi.kz.</p><a class="btn kaspi" href="https://pay.kaspi.kz/pay/3wovpuhg">Оплатить через Kaspi</a></div>
-    <div class="box"><h3>Банковская карта</h3><p>Visa, Mastercard и карты других стран через Robokassa. Подключаем, скоро появится кнопка.</p><span class="btn line" style="opacity:.5;cursor:default">Скоро</span></div>
-    <div class="box"><h3>Возврат</h3><p style="margin:0">Пробный урок не возвращается. Оплата за месяц: по уважительной причине и после первого урока пакета возвращаем 70% стоимости непроведённых занятий, в течение 10 рабочих дней. Отменить урок можно не позднее чем за 24 часа, тогда переносим его на другое время. Пакет действует 40 дней. Подробно в <a href="oferta.html#refund">оферте</a>.</p></div>
+    <div class="box"><h3>Банковская карта</h3><p>Visa, Mastercard и карты других стран через Robokassa.</p>
+      <span class="btn line" id="cardSoon" style="opacity:.5;cursor:default">Скоро</span>
+      <form id="cardForm" hidden>
+        <p id="cardTest" class="testnote" hidden>Тестовый режим: деньги не списываются.</p>
+        <label class="f">Что оплачиваете<select name="product"><option value="lessons">Индивидуальные уроки</option><option value="club">Разговорный клуб, 1 месяц</option></select></label>
+        <div class="qty" id="qty"><span id="qtyL">Количество уроков</span><div role="group" aria-labelledby="qtyL"><button type="button" id="minus" aria-label="Меньше уроков">−</button><output id="num" aria-live="polite">1</output><button type="button" id="plus" aria-label="Больше уроков">+</button></div></div>
+        <label class="f">Имя<input name="name" required maxlength="40" autocomplete="name"></label>
+        <label class="f">Ник в Telegram или телефон<input name="contact" required maxlength="40" placeholder="@nickname или +7…"></label>
+        <label class="agree"><input type="checkbox" name="agree" required> <span>Принимаю <a href="oferta.html" target="_blank" rel="noopener">оферту</a>, <a href="oferta.html#refund" target="_blank" rel="noopener">условия возврата</a> и <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+        <button class="btn" id="cardBtn">Оплатить 12 000 ₸</button>
+        <p id="cardMsg" role="status"></p>
+      </form>
+    </div>
   </div>
+  <details class="terms"><summary>Отмена и возврат</summary><p>Пробный урок не возвращается. Оплата за месяц: по уважительной причине и после первого урока пакета возвращаем 70% стоимости непроведённых занятий, в течение 10 рабочих дней. Отменить урок можно не позднее чем за 24 часа, тогда переносим его на другое время. Пакет действует 40 дней. Подробно в <a href="oferta.html#refund">оферте</a>.</p></details>
   <div class="box req" style="margin-top:20px">
     <b>Реквизиты</b><br>
     <span>Исполнитель:</span> ИП Alpha Translations<br>
@@ -321,6 +343,28 @@ form.addEventListener('submit',async e=>{
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
     if(!r.ok)throw 0;form.reset();msg.textContent='Спасибо! Заявка отправлена, я скоро напишу вам.'}
   catch(err){msg.textContent='Не получилось отправить. Напишите мне в Telegram или WhatsApp.'}
+});
+}
+{
+// Оплата картой: форма видна в боевом режиме, а в тестовом только по ссылке ?testpay=1
+const f=document.getElementById('cardForm'),$=id=>document.getElementById(id),API='/.netlify/functions/pay';
+const testLink=new URLSearchParams(location.search).get('testpay')==='1';
+let n=1;
+const draw=()=>{const club=f.elements.product.value==='club';$('qty').hidden=club;$('num').textContent=n;$('minus').disabled=n<=1;$('plus').disabled=n>=12;
+  $('cardBtn').textContent='Оплатить '+(club?30000:12000*n).toLocaleString('ru-RU')+' ₸'};
+$('minus').onclick=()=>{n=Math.max(1,n-1);draw()};$('plus').onclick=()=>{n=Math.min(12,n+1);draw()};
+f.elements.product.onchange=draw;draw();
+fetch(API).then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.ready||(c.test&&!testLink))return;$('cardSoon').hidden=true;f.hidden=false;$('cardTest').hidden=!c.test}).catch(()=>{});
+addEventListener('pageshow',()=>{$('cardBtn').disabled=false});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();$('cardBtn').disabled=true;$('cardMsg').textContent='';
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:f.elements.product.value,lessons:n,name:f.elements.name.value,contact:f.elements.contact.value,agree:f.elements.agree.checked,test:testLink})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error);
+    const p=document.createElement('form');p.method='POST';p.action=d.url;p.hidden=true;
+    for(const [k,v] of Object.entries(d.fields)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;p.append(i)}
+    document.body.append(p);p.submit();
+  }catch(err){$('cardMsg').textContent=/[а-я]/i.test(err.message||'')?err.message:'Не получилось перейти к оплате. Напишите мне в Telegram.';$('cardBtn').disabled=false}
 });
 }
 </script>
