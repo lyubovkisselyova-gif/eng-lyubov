@@ -12,12 +12,14 @@ function settings() {
   const live = env.ROBOKASSA_TEST === '0'; // боевой режим только при явном 0
   const login = (env.ROBOKASSA_LOGIN || '').trim();
   const pass = ((live ? env.ROBOKASSA_PASS1 : env.ROBOKASSA_TEST_PASS1) || '').trim();
-  return { live, login, pass, ready: Boolean(login && pass) };
+  // Только названия незаполненных переменных, без значений
+  const missing = [!login && 'ROBOKASSA_LOGIN', !pass && (live ? 'ROBOKASSA_PASS1' : 'ROBOKASSA_TEST_PASS1')].filter(Boolean);
+  return { live, login, pass, missing, ready: !missing.length };
 }
 
 export default async req => {
   const s = settings();
-  if (req.method === 'GET') return json({ ready: s.ready, test: !s.live });
+  if (req.method === 'GET') return json({ ready: s.ready, test: !s.live, missing: s.missing });
   if (req.method !== 'POST') return json({ error: 'Метод не поддерживается' }, 405);
   if (!s.ready) return json({ error: 'Оплата картой пока не настроена' }, 503);
 
