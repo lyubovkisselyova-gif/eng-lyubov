@@ -20,6 +20,8 @@ p,li{margin:6px 0}
 .mute{color:var(--mute)}
 .blank{background:light-dark(#fff3c4,#4a3a00);border-radius:4px;padding:0 4px}
 .b{display:inline-block;background:var(--berry);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:13px 22px;margin:14px 10px 0 0}
+.save{background:light-dark(#fff3c4,#4a3a00);border-radius:14px;padding:16px 18px;margin:18px 0}.save b{display:block;margin-bottom:4px}.link{word-break:break-all;font-weight:700}
+button.b{border:0;font:inherit;font-weight:700;cursor:pointer}[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -27,18 +29,27 @@ p,li{margin:6px 0}
 <main>
 <h1>Спасибо!</h1>
 <p id="t">Если оплата прошла, я увижу её и напишу вам, чтобы согласовать время занятий. Если не напишу в течение дня, дайте мне знать.</p>
+<div id="course" hidden>
+<a class="b" id="go" target="_blank" rel="noopener noreferrer">Перейти на курс</a><a class="b" id="chat" target="_blank" rel="noopener noreferrer" hidden>Чат курса в Telegram</a>
+<div class="save"><b>Сохраните ссылку прямо сейчас</b>На почту она не придёт. Добавьте её в закладки, в заметки или отправьте себе в мессенджер.<br><a class="link" id="url" target="_blank" rel="noopener noreferrer"></a><br><button class="b" id="copy" type="button">Скопировать ссылку</button></div>
+<p>При входе на курс вводите всегда одно и то же имя: по нему сохраняются ваш прогресс и словарь.</p>
+<p class="mute">Вопросы и помощь:</p>
+</div>
 <a class="b" href="https://t.me/eng_withlove">Написать в Telegram</a><a class="b" href="https://wa.me/77051845094">Написать в WhatsApp</a>
 </main>
 <script>
-const q=location.search.slice(1),t=document.getElementById('t');history.replaceState(null,'',location.pathname);
-if(new URLSearchParams(q).get('Shp_item')==='gerund'){
-  t.textContent='Если оплата прошла, доступ к курсу «Герундий» придёт на email, который вы указали. Проверьте и папку «Спам». Если письма нет, напишите мне.';
+const q=location.search.slice(1),t=document.getElementById('t'),course=new URLSearchParams(q).get('Shp_item')==='gerund';
+if(!course)history.replaceState(null,'',location.pathname); // для курса адрес оставляем, чтобы обновление страницы не теряло ссылку
+else{
+  t.textContent='Открываем доступ к курсу…';
+  const fail=()=>{t.textContent='Если вы оплатили курс, но кнопка не появилась, обновите страницу или напишите мне: я пришлю ссылку.'};
   fetch('/.netlify/functions/access',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:q}).then(r=>r.ok?r.json():null).then(d=>{
-    if(!d||!d.url)return;
-    t.textContent='Оплата прошла, курс уже открыт. Сохраните ссылку: она также придёт вам на email. При входе вводите одно и то же имя, по нему сохраняется прогресс.';
-    const add=(h,x)=>{const a=document.createElement('a');a.className='b';a.href=h;a.textContent=x;a.target='_blank';a.rel='noopener noreferrer';t.after(a)};
-    if(d.chat)add(d.chat,'Чат курса в Telegram');add(d.url,'Открыть курс');
-  }).catch(()=>{});
+    if(!d||!d.url)return fail();
+    t.textContent='Оплата прошла, курс «Герундий» уже открыт.';
+    const $=id=>document.getElementById(id);$('course').hidden=false;$('go').href=$('url').href=d.url;$('url').textContent=d.url;
+    if(d.chat){$('chat').href=d.chat;$('chat').hidden=false}
+    $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(d.url);$('copy').textContent='Скопировано'}catch(e){getSelection().selectAllChildren($('url'));$('copy').textContent='Ссылка выделена, скопируйте её'}};
+  }).catch(fail);
 }
 </script>
 </body>

@@ -321,8 +321,9 @@ fieldset.price{border:1.5px solid var(--line);border-radius:12px;margin:0;paddin
         </fieldset>
         <div class="qty" id="qty"><span id="qtyL">Количество уроков</span><div role="group" aria-labelledby="qtyL"><button type="button" id="minus" aria-label="Меньше уроков">−</button><output id="num" aria-live="polite">1</output><button type="button" id="plus" aria-label="Больше уроков">+</button></div></div>
         <label class="f">Имя<input name="name" required maxlength="40" autocomplete="name"></label>
-        <label class="f"><span id="cLabel">Telegram, телефон или email</span><input name="contact" required maxlength="80" placeholder="@nickname или +7…"></label>
+        <label class="f">Telegram, телефон или email<input name="contact" required maxlength="80" placeholder="@nickname или +7…"></label>
         <label class="agree"><input type="checkbox" name="agree" required> <span>Принимаю <a href="oferta.html" target="_blank" rel="noopener">оферту</a>, <a href="oferta.html#refund" target="_blank" rel="noopener">условия возврата</a> и <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+        <p id="gNote" class="testnote" hidden>После оплаты вернитесь на этот сайт: там сразу откроется кнопка с доступом к курсу. Ссылку нужно сохранить самостоятельно.</p>
         <button class="btn" id="cardBtn">Оплатить 12 000 ₸</button>
         <p id="cardMsg" role="status"></p>
       </form>
@@ -399,7 +400,7 @@ const money=v=>v.toLocaleString('ru-RU')+' ₸';
 const total=()=>{const p=f.elements.product.value;return p==='club'?30000:p==='gerund'?(f.elements.gp.value==='own'?Number($('own').value)||0:7999):12000*n};
 const draw=()=>{const p=f.elements.product.value,own=p==='gerund'&&f.elements.gp.value==='own';$('qty').hidden=p!=='lessons';
   $('gprice').hidden=$('gprice').disabled=p!=='gerund';$('ownBox').hidden=$('own').disabled=!own;$('num').textContent=n;$('minus').disabled=n<=1;$('plus').disabled=n>=12;
-  const ct=f.elements.contact,g=p==='gerund';$('cLabel').textContent=g?'Email, на него придёт доступ к курсу':'Telegram, телефон или email';ct.type=g?'email':'text';ct.placeholder=g?'name@mail.com':'@nickname или +7…';
+  $('gNote').hidden=p!=='gerund';
   const t=total();$('cardBtn').textContent=t?'Оплатить '+money(t):'Оплатить'};
 $('minus').onclick=()=>{n=Math.max(1,n-1);draw()};$('plus').onclick=()=>{n=Math.min(12,n+1);draw()};
 f.elements.product.onchange=draw;$('gprice').addEventListener('change',draw);$('own').oninput=draw;

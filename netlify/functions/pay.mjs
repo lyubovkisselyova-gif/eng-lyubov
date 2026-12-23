@@ -1,5 +1,5 @@
 // Создаёт подписанный платёж Robokassa. Цены считаются здесь, пароли берутся из переменных Netlify.
-import { isLive, login, pass, passName, sha, isEmail, toHex } from '../lib/robokassa.mjs';
+import { isLive, login, pass, passName, sha, isEmail } from '../lib/robokassa.mjs';
 
 const LESSON = 12000, CLUB = 30000, MAX_LESSONS = 12;
 const GERUND_MIN = 2000, GERUND_MAX = 500000; // курс «Герундий»: сумму выбирает покупатель
@@ -42,10 +42,8 @@ export default async req => {
     sum = b.amount; item = 'gerund'; title = 'Онлайн-курс Герундий';
   } else return json({ error: 'Выберите от 1 до 12 уроков' }, 400);
 
-  // Для курса нужен email: на него уходит ссылка. В подписи он в hex, чтобы не зависеть от кодирования @ и точек
   const email = String(b.contact || '').trim();
-  if (item === 'gerund' && !isEmail(email)) return json({ error: 'Укажите email: на него придёт доступ к курсу' }, 400);
-  const shp = { Shp_contact: contact, ...(item === 'gerund' && { Shp_email: toHex(email) }), Shp_item: item };
+  const shp = { Shp_contact: contact, Shp_item: item };
 
   const outSum = sum.toFixed(2);
   // InvId не передаём (пустое место в подписи): номер присваивает Robokassa
