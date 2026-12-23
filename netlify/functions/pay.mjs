@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 
 const LESSON = 12000, CLUB = 30000, MAX_LESSONS = 12;
+const GERUND_MIN = 2000, GERUND_MAX = 500000; // курс «Герундий»: сумму выбирает покупатель
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
 });
@@ -40,6 +41,9 @@ export default async req => {
   if (b.item === 'club') { sum = CLUB; item = 'club'; title = 'Разговорный клуб, 1 месяц'; }
   else if (b.item === 'lessons' && Number.isInteger(b.lessons) && b.lessons >= 1 && b.lessons <= MAX_LESSONS) {
     sum = LESSON * b.lessons; item = 'lessons_' + b.lessons; title = `Английский, ${b.lessons} ${word(b.lessons)}`;
+  } else if (b.item === 'gerund') {
+    if (!Number.isInteger(b.amount) || b.amount < GERUND_MIN || b.amount > GERUND_MAX) return json({ error: 'Укажите сумму целым числом от 2 000 ₸ до 500 000 ₸' }, 400);
+    sum = b.amount; item = 'gerund'; title = 'Онлайн-курс Герундий';
   } else return json({ error: 'Выберите от 1 до 12 уроков' }, 400);
 
   const outSum = sum.toFixed(2);

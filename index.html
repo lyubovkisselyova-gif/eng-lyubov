@@ -40,7 +40,7 @@ section{padding:72px 0}
 </style>
 <header class="top"><div class="w">
   <a class="logo" href="#">English with <span>Lyubov</span></a>
-  <nav><a href="#platform">Платформа</a><a href="#prices">Цены</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#pay">Оплата</a><a href="#contacts">Контакты</a></nav>
+  <nav><a href="#platform">Платформа</a><a href="#prices">Цены</a><a href="#gerund">Курс</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#pay">Оплата</a><a href="#contacts">Контакты</a></nav>
   <a class="btn sun" href="#signup">Записаться</a>
 </div></header>
 
@@ -141,6 +141,35 @@ section{padding:72px 0}
       <ul><li>Живое обсуждение тем, которые интересны взрослым</li><li>Акцент на новой лексике: каждую встречу новые слова и выражения</li><li>Слова встречи сразу попадают в ваш личный словарь</li><li>Небольшая группа, у каждого есть время говорить</li></ul>
       <a class="btn" href="#signup">Хочу в клуб</a>
     </div>
+  </div>
+</div></section>
+
+<style>
+.course{background:var(--berry2)}
+.course .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.course .w{grid-template-columns:minmax(0,1fr)}}
+.course ul{padding-left:20px;margin:0 0 20px}.course li{margin:6px 0}
+.course .buy{background:var(--card);border:2px solid var(--berry);border-radius:24px;padding:28px}
+.course .buy h3{font-size:19px}
+.course .buy .sum{font:700 clamp(34px,4.6vw,46px)/1.2 Unbounded,sans-serif;color:var(--berry);margin:10px 0 14px}
+:root[data-theme=dark] .course .buy .sum{color:var(--sun)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .course .buy .sum{color:var(--sun)}}
+.course .buy .btn{width:100%}.course .buy .main{background:var(--berry);color:#fff}
+.course .own{border-top:2px solid var(--line);margin-top:22px;padding-top:20px}.course .own p{margin:8px 0 16px;color:var(--mute);font-size:16px}
+</style>
+<section class="course" id="gerund"><div class="w">
+  <div>
+    <h2>Онлайн-курс «Герундий»</h2>
+    <p class="lead">Вся тема целиком, со сравнением с русским языком. Проходите в своём темпе.</p>
+    <ul><li>16 уроков и больше 50 упражнений с автоматической проверкой</li><li>Все четыре формы герундия: от простой до Perfect Passive</li><li>Словарный тренажёр</li><li>Поддержка в Telegram: ответы на вопросы и видеоразборы ваших работ</li><li>В подарок: курсы по инфинитиву и причастию</li><li>Уровень B1 и выше, доступ без ограничения по времени</li></ul>
+    <a href="https://gerundcourse.netlify.app/" target="_blank" rel="noopener">Программа курса и отзывы</a>
+  </div>
+  <div class="buy">
+    <h3>Рекомендуемая цена</h3>
+    <div class="sum">7 999 ₸</div>
+    <a class="btn main" href="#pay" data-gerund="rec">Купить за 7 999 ₸</a>
+    <div class="own"><h3>Своя сумма, от 2 000 ₸</h3>
+      <p>Если сейчас туго с финансами, вы всё равно можете взять курс. Заплатите столько, сколько считаете нужным. Курс и поддержка будут те же.</p>
+      <a class="btn line" href="#pay" data-gerund="own">Выбрать свою сумму</a></div>
   </div>
 </div></section>
 
@@ -268,6 +297,7 @@ form .btn{background:var(--berry);color:#fff;justify-self:start}
 .qty button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--berry2);color:var(--ink);font:700 22px/1 'Golos Text',sans-serif;cursor:pointer}
 .qty button:disabled{opacity:.35;cursor:default}.qty button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .qty output{min-width:44px;text-align:center;font:700 22px Unbounded,sans-serif}
+fieldset.price{border:1.5px solid var(--line);border-radius:12px;margin:0;padding:8px 14px 14px;display:grid;gap:8px;font-size:15px}.price legend{font-weight:500;padding:0 4px}.price label:not(.f){display:flex;gap:10px;align-items:center;min-height:32px;cursor:pointer}.price input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--berry)}
 #cardMsg{margin:0;font-weight:500}#cardMsg:empty{display:none}
 .testnote{margin:0;background:light-dark(#fff3c4,#4a3a00);border-radius:10px;padding:8px 12px;font-size:14px}
 .terms{margin-top:14px;font-size:14px;color:var(--mute)}.terms summary{cursor:pointer;width:fit-content}.terms p{margin:8px 0 0;max-width:760px}
@@ -283,7 +313,12 @@ form .btn{background:var(--berry);color:#fff;justify-self:start}
       <span class="btn line" id="cardSoon" style="opacity:.5;cursor:default">Скоро</span>
       <form id="cardForm" hidden>
         <p id="cardTest" class="testnote" hidden>Тестовый режим: деньги не списываются.</p>
-        <label class="f">Что оплачиваете<select name="product"><option value="lessons">Индивидуальные уроки</option><option value="club">Разговорный клуб, 1 месяц</option></select></label>
+        <label class="f">Что оплачиваете<select name="product"><option value="lessons">Индивидуальные уроки</option><option value="club">Разговорный клуб, 1 месяц</option><option value="gerund">Курс «Герундий»</option></select></label>
+        <fieldset class="price" id="gprice" hidden disabled><legend>Сколько хотите заплатить</legend>
+          <label><input type="radio" name="gp" value="rec" checked> <span>7 999 ₸, рекомендуемая цена</span></label>
+          <label><input type="radio" name="gp" value="own"> <span>Своя сумма, от 2 000 ₸</span></label>
+          <label class="f" id="ownBox" hidden>Сумма в тенге<input type="number" id="own" inputmode="numeric" min="2000" max="500000" step="1" required disabled placeholder="2000"></label>
+        </fieldset>
         <div class="qty" id="qty"><span id="qtyL">Количество уроков</span><div role="group" aria-labelledby="qtyL"><button type="button" id="minus" aria-label="Меньше уроков">−</button><output id="num" aria-live="polite">1</output><button type="button" id="plus" aria-label="Больше уроков">+</button></div></div>
         <label class="f">Имя<input name="name" required maxlength="40" autocomplete="name"></label>
         <label class="f">Telegram, телефон или email<input name="contact" required maxlength="80" placeholder="@nickname или +7…"></label>
@@ -293,7 +328,7 @@ form .btn{background:var(--berry);color:#fff;justify-self:start}
       </form>
     </div>
   </div>
-  <details class="terms"><summary>Отмена и возврат</summary><p>Пробный урок не возвращается. Пакет уроков или месяц клуба: по уважительной причине и после первого урока пакета возвращаем 70% стоимости непроведённых занятий, в течение 10 рабочих дней. Отменить урок можно не позднее чем за 24 часа, тогда переносим его на другое время. Пакет действует 40 дней с даты оплаты, независимо от количества уроков. Подробно в <a href="oferta.html#refund">оферте</a>.</p></details>
+  <details class="terms"><summary>Отмена и возврат</summary><p>Пробный урок не возвращается. Пакет уроков или месяц клуба: по уважительной причине и после первого урока пакета возвращаем 70% стоимости непроведённых занятий, в течение 10 рабочих дней. Отменить урок можно не позднее чем за 24 часа, тогда переносим его на другое время. Пакет действует 40 дней с даты оплаты, независимо от количества уроков. Курс «Герундий»: возврат в течение двух недель после оплаты, если пройдено не больше трёх уроков. Подробно в <a href="oferta.html#refund">оферте</a>.</p></details>
   <div class="box req" style="margin-top:20px">
     <b>Реквизиты</b><br>
     <span>Исполнитель:</span> ИП Alpha Translations<br>
@@ -360,14 +395,18 @@ form.addEventListener('submit',async e=>{
 const f=document.getElementById('cardForm'),$=id=>document.getElementById(id),API='/.netlify/functions/pay';
 const testLink=new URLSearchParams(location.search).get('testpay')==='1';
 let n=1;
-const draw=()=>{const club=f.elements.product.value==='club';$('qty').hidden=club;$('num').textContent=n;$('minus').disabled=n<=1;$('plus').disabled=n>=12;
-  $('cardBtn').textContent='Оплатить '+(club?30000:12000*n).toLocaleString('ru-RU')+' ₸'};
+const money=v=>v.toLocaleString('ru-RU')+' ₸';
+const total=()=>{const p=f.elements.product.value;return p==='club'?30000:p==='gerund'?(f.elements.gp.value==='own'?Number($('own').value)||0:7999):12000*n};
+const draw=()=>{const p=f.elements.product.value,own=p==='gerund'&&f.elements.gp.value==='own';$('qty').hidden=p!=='lessons';
+  $('gprice').hidden=$('gprice').disabled=p!=='gerund';$('ownBox').hidden=$('own').disabled=!own;$('num').textContent=n;$('minus').disabled=n<=1;$('plus').disabled=n>=12;
+  const t=total();$('cardBtn').textContent=t?'Оплатить '+money(t):'Оплатить'};
 $('minus').onclick=()=>{n=Math.max(1,n-1);draw()};$('plus').onclick=()=>{n=Math.min(12,n+1);draw()};
-f.elements.product.onchange=draw;
+f.elements.product.onchange=draw;$('gprice').addEventListener('change',draw);$('own').oninput=draw;
+document.querySelectorAll('[data-gerund]').forEach(a=>a.addEventListener('click',()=>{f.elements.product.value='gerund';f.elements.gp.value=a.dataset.gerund;draw()}));
 // Ссылка из кабинета ученика: #pay&n=имя&c=контакт&p=club. Данные после # не уходят на сервер, из адреса сразу убираем
 const fromCab=location.hash.startsWith('#pay&');
 if(fromCab){const q=new URLSearchParams(location.hash.slice(5));f.elements.name.value=(q.get('n')||'').slice(0,40);f.elements.contact.value=(q.get('c')||'').slice(0,80);
-  if(q.get('p')==='club')f.elements.product.value='club';history.replaceState(null,'',location.pathname+location.search+'#pay')}
+  if(['club','gerund'].includes(q.get('p')))f.elements.product.value=q.get('p');history.replaceState(null,'',location.pathname+location.search+'#pay')}
 const toPay=()=>{if(fromCab)f.closest('.box').scrollIntoView({block:'start',behavior:'instant'})};
 draw();toPay();addEventListener('load',toPay,{once:true});
 fetch(API).then(r=>r.ok?r.json():null).then(c=>{if(!c||!c.ready||(c.test&&!testLink))return;$('cardSoon').hidden=true;f.hidden=false;$('cardTest').hidden=!c.test;toPay()}).catch(()=>{});
@@ -375,7 +414,7 @@ addEventListener('pageshow',()=>{$('cardBtn').disabled=false});
 f.addEventListener('submit',async e=>{
   e.preventDefault();$('cardBtn').disabled=true;$('cardMsg').textContent='';
   try{
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:f.elements.product.value,lessons:n,name:f.elements.name.value,contact:f.elements.contact.value,agree:f.elements.agree.checked,test:testLink})});
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:f.elements.product.value,lessons:n,amount:total(),name:f.elements.name.value,contact:f.elements.contact.value,agree:f.elements.agree.checked,test:testLink})});
     const d=await r.json();if(!r.ok)throw new Error(d.error);
     const p=document.createElement('form');p.method='POST';p.action=d.url;p.hidden=true;
     for(const [k,v] of Object.entries(d.fields)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;p.append(i)}

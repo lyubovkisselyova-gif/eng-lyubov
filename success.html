@@ -26,9 +26,9 @@ p,li{margin:6px 0}
 <div class="top"><a href="index.html">← English with Lyubov</a></div>
 <main>
 <h1>Спасибо!</h1>
-<p>Если оплата прошла, я увижу её и напишу вам, чтобы согласовать время занятий. Если не напишу в течение дня, дайте мне знать.</p>
+<p id="t">Если оплата прошла, я увижу её и напишу вам, чтобы согласовать время занятий. Если не напишу в течение дня, дайте мне знать.</p>
 <a class="b" href="https://t.me/eng_withlove">Написать в Telegram</a><a class="b" href="https://wa.me/77051845094">Написать в WhatsApp</a>
 </main>
-<script>history.replaceState(null,"",location.pathname)</script>
+<script>if(new URLSearchParams(location.search).get("Shp_item")==="gerund")document.getElementById("t").textContent="Если оплата прошла, я увижу её и пришлю вам доступ к курсу «Герундий» по контакту, который вы указали. Если не напишу в течение дня, дайте мне знать.";history.replaceState(null,"",location.pathname)</script>
 </body>
 </html>
